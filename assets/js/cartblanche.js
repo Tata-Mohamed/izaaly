@@ -132,6 +132,7 @@
         })
       });
       if (!r.ok) throw new Error();
+      try { window.izTrack && window.izTrack('form', { form: 'carte_blanche' }); } catch (e) {}
       try { sessionStorage.removeItem(KEY); } catch (e) {}
       S = { i: 0, d: {} };
       stage.className = 'sm-stage';

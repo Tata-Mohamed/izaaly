@@ -27,13 +27,6 @@
     <a class="order-back" href="./#inedits">&larr; Continuer mes achats</a>
     <h1>Votre commande</h1>
 
-    <div class="order-note" style="margin: 16px 0; padding: 14px; background: #f8f5f0; border-radius: 8px;">
-  <strong>Délai de fabrication : 15 à 30 jours ouvrés.</strong>
-  <p style="margin: 6px 0 0;">
-    Chaque bijou est préparé avec soin avant son expédition.
-  </p>
-</div>
-
     <p class="order-lead" id="rc-empty" hidden>
       Votre panier est vide. <a href="./#inedits">Découvrir les pièces inédites</a> ou
       <a href="./#box">choisir une box</a>.
@@ -44,10 +37,6 @@
       <!-- RÉCAPITULATIF (en haut sur mobile, à droite sur ordinateur) -->
       <section class="order-card is-recap" aria-labelledby="rc-t0">
         <h2 id="rc-t0">Récapitulatif</h2>
-        <p class="order-note">
-  <strong>Délai de fabrication : 15 à 30 jours ouvrés.</strong>
-  Chaque bijou est préparé avec soin avant son expédition.
-</p>
         <ul class="shop-list" id="rc-lines"></ul>
         <div class="order-sums">
           <div><span>Sous-total</span><span id="rc-sub"></span></div>
@@ -172,7 +161,7 @@
         Votre paiement est confirmé. Un e-mail de confirmation vous est envoyé, et nous préparons
         votre commande avec soin.
       </p>
-      <p class="order-lead"><a href="./">Retourner à l'accueil</a></p>
+      <p class="order-lead"><a href="./compte.html">Voir mes commandes</a> · <a href="./">Retourner à l'accueil</a></p>
     </section>
   </main>
 
@@ -186,14 +175,15 @@
     <p class="serif">© 2026 Izaaly. Tous droits réservés.</p>
   </footer>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
 
   <script
     src="https://widget.mondialrelay.com/parcelshop-picker/jquery.plugin.mondialrelay.parcelshoppicker.min.js"></script>
 
   <script src="./assets/js/content.js"></script>
+  <script src="./assets/js/analytics.js"></script>
   <script src="./assets/js/compte.js"></script>
   <script src="./assets/js/shop.js"></script>
 </body>

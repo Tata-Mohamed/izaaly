@@ -123,6 +123,7 @@
         })
       });
       if (!r.ok) throw new Error();
+      try { window.izTrack && window.izTrack('form', { form: 'sur_mesure' }); } catch (e) {}
       try { sessionStorage.removeItem(KEY); } catch (e) {}
       S = { i: 0, d: {} };
       stage.className = 'sm-stage';

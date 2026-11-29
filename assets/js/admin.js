@@ -86,7 +86,7 @@
   const bar = document.createElement('div');
   bar.id = 'adm-bar';
   bar.innerHTML = '<span id="adm-msg">Cliquez sur un texte pour le modifier, sur une image pour la remplacer, puis sur « Enregistrer ».</span>' +
-    '<button id="adm-pieces">Mes pièces</button><button id="adm-orders">Mes commandes</button><button id="adm-reglages">Réglages</button><button id="adm-save">Enregistrer</button><button id="adm-cancel">Annuler</button>' +
+    '<button id="adm-pieces">Mes pièces</button><button id="adm-orders">Mes commandes</button><button id="adm-stats">Statistiques</button><button id="adm-reglages">Réglages</button><button id="adm-save">Enregistrer</button><button id="adm-cancel">Annuler</button>' +
     '<a href="index.html">Voir le site</a><button id="adm-out">Déconnexion</button>' +
     '<span id="adm-old" hidden><button id="adm-ship"></button><button id="adm-prix"></button><button id="adm-social"></button><button id="adm-form"></button><button id="adm-avis"></button><button id="adm-hist"></button></span>';
   const msg = () => document.getElementById('adm-msg');
@@ -517,6 +517,15 @@
         }
       }),
       el('button', { textContent: 'Fermer', onclick: () => m.remove() }));
+  };
+  /* ---------- Statistiques : tableau de bord des visites (stats.js, chargé à la demande) ---------- */
+  document.getElementById('adm-stats').onclick = () => {
+    if (needSave()) return;
+    const go = () => window.IzaalyStats.open({ call, el });
+    if (window.IzaalyStats) return go();
+    const s = document.createElement('script'); s.src = './assets/js/stats.js'; s.onload = go;
+    s.onerror = () => say('Statistiques indisponibles (fichier stats.js introuvable).', true);
+    document.body.appendChild(s);
   };
   /* ---------- Mes commandes : lecture seule, pour préparer les colis ---------- */
   document.getElementById('adm-orders').onclick = async () => {
